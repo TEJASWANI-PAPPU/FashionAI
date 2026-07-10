@@ -115,17 +115,15 @@ Open the frontend at `http://127.0.0.1:3000`.
 
 ## Recommended Run Order
 
-```bash
-npm run dev:frontend
+On Windows, double-click `RUN_FASHIONAI.bat` or run:
+
+```powershell
+.\RUN_FASHIONAI.bat
 ```
 
-In another terminal, after MongoDB is installed or Docker is available:
+Then open `http://127.0.0.1:5000`.
 
-```bash
-docker compose up -d mongo
-npm run seed
-npm run dev:backend
-```
+Keep the runner window open. Closing it stops the website.
 
 ## Database With Docker
 
