@@ -1,0 +1,16 @@
+{
+  "collections": {
+    "products": {
+      "indexes": ["category", "color", "season", "occasion", "gender", "price", "rating", "text search"],
+      "scaleNotes": "Designed for thousands of products with faceted filtering, text search, and optional visual embeddings."
+    },
+    "users": {
+      "indexes": ["email"],
+      "scaleNotes": "Stores preferences, wishlist, and historical AI color analysis results."
+    },
+    "orders": {
+      "indexes": ["user", "status", "createdAt"],
+      "scaleNotes": "Checkout stores price snapshots to preserve order history."
+    }
+  }
+}
