@@ -1,3 +1,4 @@
+import React from "react";
 import { Link } from "react-router-dom";
 import { Camera, CloudSun, Palette, Sparkles } from "lucide-react";
 

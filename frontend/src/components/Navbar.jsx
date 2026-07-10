@@ -1,3 +1,4 @@
+import React from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Moon, Search, ShoppingBag, Sun, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";

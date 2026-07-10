@@ -14,7 +14,7 @@ const router = Router();
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 6 * 1024 * 1024 } });
 
 router.get("/", getProducts);
-router.post("/ai/visual-search", protect, upload.single("image"), visualSearch);
+router.post("/ai/visual-search", upload.single("image"), visualSearch);
 router.get("/:id", getProduct);
 router.post("/", protect, adminOnly, createProduct);
 router.put("/:id", protect, adminOnly, updateProduct);

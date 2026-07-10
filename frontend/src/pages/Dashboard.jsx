@@ -1,3 +1,4 @@
+import React from "react";
 import { useEffect, useState } from "react";
 import { Heart, Palette, ShoppingBag, UserRound } from "lucide-react";
 import { api } from "../api/client";

@@ -1,3 +1,4 @@
+import React from "react";
 import { useState } from "react";
 import { Bot, Send } from "lucide-react";
 import { api } from "../api/client";
