@@ -1,6 +1,7 @@
 {
   "name": "fashionai-platform",
   "version": "1.0.0",
+  "type": "module",
   "private": true,
   "description": "FashionAI full-stack AI fashion e-commerce platform.",
   "scripts": {
