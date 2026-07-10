@@ -3,9 +3,33 @@ import { api } from "../api/client";
 
 const AuthContext = createContext(null);
 
+const storage = {
+  get(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Ignore storage restrictions and keep the session in memory.
+    }
+  },
+  remove(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // Ignore storage restrictions.
+    }
+  }
+};
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem("fashionai_token"));
+  const [token, setToken] = useState(storage.get("fashionai_token"));
 
   useEffect(() => {
     if (!token) return;
@@ -14,20 +38,20 @@ export function AuthProvider({ children }) {
 
   const login = async (email, password) => {
     const { data } = await api.post("/auth/login", { email, password });
-    localStorage.setItem("fashionai_token", data.token);
+    storage.set("fashionai_token", data.token);
     setToken(data.token);
     setUser(data.user);
   };
 
   const register = async (payload) => {
     const { data } = await api.post("/auth/register", payload);
-    localStorage.setItem("fashionai_token", data.token);
+    storage.set("fashionai_token", data.token);
     setToken(data.token);
     setUser(data.user);
   };
 
   const logout = () => {
-    localStorage.removeItem("fashionai_token");
+    storage.remove("fashionai_token");
     setToken(null);
     setUser(null);
   };
@@ -36,4 +60,12 @@ export function AuthProvider({ children }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-export const useAuth = () => useContext(AuthContext);
+export const useAuth = () =>
+  useContext(AuthContext) || {
+    user: null,
+    token: null,
+    login: async () => {},
+    register: async () => {},
+    logout: () => {},
+    setUser: () => {}
+  };
