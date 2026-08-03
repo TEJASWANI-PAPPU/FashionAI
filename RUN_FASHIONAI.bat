@@ -23,8 +23,18 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo Checking MongoDB service...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "if ((Get-Service -Name MongoDB -ErrorAction SilentlyContinue).Status -ne 'Running') { Start-Service MongoDB -ErrorAction SilentlyContinue }"
+echo Using SQLite database. No MongoDB server is needed.
+
+echo.
+echo Seeding SQL database...
+call python backend\seed_sql.py
+if errorlevel 1 (
+  echo.
+  echo ERROR: SQLite seed failed. Install Flask requirements using:
+  echo python -m pip install -r backend\requirements.txt
+  pause
+  exit /b 1
+)
 
 echo.
 echo Building frontend...
@@ -42,7 +52,7 @@ echo Keep this window open while using the website.
 echo Press Ctrl+C here to stop the app.
 echo.
 
-call npm.cmd run start --prefix backend
+call python backend\app.py
 
 echo.
 echo FashionAI stopped.

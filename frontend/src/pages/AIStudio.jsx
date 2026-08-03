@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Camera, ImagePlus, Palette, ScanFace, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import { api } from "../api/client";
 
 export default function AIStudio() {
@@ -8,8 +9,10 @@ export default function AIStudio() {
   const [analysis, setAnalysis] = useState(null);
   const [cameraOn, setCameraOn] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [preview, setPreview] = useState("");
 
   const analyze = async (file) => {
+    setPreview(URL.createObjectURL(file));
     const form = new FormData();
     form.append("image", file);
     setBusy(true);
@@ -72,9 +75,16 @@ export default function AIStudio() {
             <div className="mt-4 overflow-hidden rounded-lg border border-black/10 bg-black dark:border-white/10">
               <video ref={videoRef} autoPlay playsInline muted className="aspect-video w-full object-cover" />
               <div className="flex gap-2 bg-white p-2 dark:bg-ink">
-                <button className="flex-1 rounded bg-accent px-3 py-2 text-sm font-bold text-white" onClick={capture}>Capture & Analyze</button>
+                <button className="flex-1 rounded bg-accent px-3 py-2 text-sm font-bold text-white" onClick={capture}>Capture Photo & Analyze</button>
                 <button className="rounded border border-black/10 px-3 py-2 dark:border-white/10" onClick={stopCamera}><X size={16} /></button>
               </div>
+            </div>
+          )}
+
+          {preview && (
+            <div className="selected-image-preview">
+              <img src={preview} alt="Captured or uploaded analysis" />
+              <span>{busy ? "Analyzing..." : "Image selected"}</span>
             </div>
           )}
 
@@ -131,9 +141,9 @@ function Info({ label, value }) {
 
 function ColorPill({ color }) {
   return (
-    <div className="flex items-center justify-between rounded-lg border border-black/10 p-2 dark:border-white/10">
+    <Link to={`/shop?color=${encodeURIComponent(color.name)}`} className="flex items-center justify-between rounded-lg border border-black/10 p-2 transition hover:border-accent hover:bg-rose-50 dark:border-white/10 dark:hover:bg-white/10">
       <span className="flex items-center gap-2 text-sm"><span className="h-7 w-7 rounded-md shadow-inner" style={{ background: color.hex }} /> {color.name}</span>
       <b>{color.score}%</b>
-    </div>
+    </Link>
   );
 }

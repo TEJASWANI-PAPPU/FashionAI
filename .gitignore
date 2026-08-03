@@ -7,4 +7,6 @@ build/
 uploads/
 *.pyc
 *.log
+*.sqlite
+*.sqlite3
 .DS_Store

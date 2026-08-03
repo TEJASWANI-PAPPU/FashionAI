@@ -1,35 +1,27 @@
-# FashionAI Database
+# FashionAI SQL Database
 
-FashionAI uses MongoDB with three primary collections:
+FashionAI now uses SQLite for the main application database.
 
-- `users`: authentication, preferences, wishlist, and saved AI color analyses
-- `products`: indexed catalog with category, color, pattern, season, occasion, price, rating, tags, and optional visual embeddings
-- `orders`: checkout history with price snapshots
+## Files
 
-## Local MongoDB
+- `fashionai.sqlite` is generated locally by `python backend/seed_sql.py`.
+- The generated `.sqlite` file is ignored by Git.
 
-Use Docker:
+## Seed
 
-```bash
-docker compose up -d mongo
+```powershell
+python backend\seed_sql.py
 ```
 
-Seed products and the admin user:
+This creates:
 
-```bash
-npm run seed
-```
+- `users`
+- `products`
+- `orders`
 
-Admin login:
+It also inserts 700 sample fashion products and this admin user:
 
 ```text
 admin@fashionai.dev
 Admin@123
 ```
-
-## Scale Notes
-
-- Use compound indexes for high-traffic filters such as `{ category, color, price }`.
-- Store product images in a CDN or object storage service.
-- Precompute visual embeddings for large catalogs.
-- Move analytics and recommendation logs to separate collections when traffic grows.

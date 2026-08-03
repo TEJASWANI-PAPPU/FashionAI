@@ -7,18 +7,18 @@ FashionAI is a production-style full-stack AI fashion e-commerce platform with w
 ```text
 FashionAI/
   frontend/    React, Tailwind CSS, responsive UI served on port 3000
-  backend/     Node.js, Express.js, MongoDB, REST APIs
+  backend/     Python Flask REST APIs
   ai/          Python FastAPI, OpenCV, NumPy, Scikit-learn
-  database/    Product seed blueprint and sample data generator
+  database/    SQLite database and SQL seed flow
   docs/        API and architecture documentation
 ```
 
 ## Features
 
-- JWT registration and login
+- Token-based registration and login
 - Product catalog with search, filters, sorting, cart, checkout, wishlist-ready schema
 - Admin dashboard for users, orders, products, and stats
-- MongoDB product schema designed for thousands of products
+- SQLite product schema designed for demo-scale catalog data
 - Seed generator with hundreds of products across colors, categories, seasons, occasions, and patterns
 - Weather-based recommendations using OpenWeather API with demo fallback
 - Browser geolocation support
@@ -35,11 +35,8 @@ FashionAI/
 
 ```bash
 npm install
-npm run install:all
-cd ai
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+npm install --prefix frontend
+python -m pip install -r backend\requirements.txt
 ```
 
 ### 2. Environment variables
@@ -55,10 +52,8 @@ copy ai\.env.example ai\.env
 Set at least:
 
 ```env
-MONGODB_URI=mongodb://127.0.0.1:27017/fashionai
 JWT_SECRET=replace-with-a-long-random-secret
-CLIENT_URL=http://127.0.0.1:3000
-AI_SERVICE_URL=http://localhost:8000
+DATABASE_PATH=database/fashionai.sqlite
 ```
 
 Optional:
@@ -69,7 +64,7 @@ OPENAI_API_KEY=your-key
 CHAT_PROVIDER=openai
 ```
 
-### 3. Seed MongoDB
+### 3. Seed SQLite
 
 ```bash
 npm run seed
@@ -84,16 +79,10 @@ Admin@123
 
 ### 4. Run the platform
 
-Backend:
+Full stack:
 
 ```bash
-npm run dev --prefix backend
-```
-
-Frontend:
-
-```bash
-npm run dev --prefix frontend
+npm.cmd run start:full
 ```
 
 AI service:
@@ -125,14 +114,9 @@ Then open `http://127.0.0.1:5000`.
 
 Keep the runner window open. Closing it stops the website.
 
-## Database With Docker
+## Database
 
-If MongoDB is not installed locally, run:
-
-```bash
-docker compose up -d mongo
-npm run seed
-```
+FashionAI now uses SQLite. No MongoDB server is required.
 
 ## Production Notes
 

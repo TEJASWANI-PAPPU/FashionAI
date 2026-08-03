@@ -25,9 +25,9 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/ai-studio" element={<Protected><AIStudio /></Protected>} />
+        <Route path="/ai-studio" element={<AIStudio />} />
         <Route path="/outfits" element={<Protected><Outfits /></Protected>} />
-        <Route path="/bot" element={<Protected><FashionBot /></Protected>} />
+        <Route path="/bot" element={<FashionBot />} />
         <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
         <Route path="/admin" element={<Protected><Admin /></Protected>} />
         <Route path="/checkout" element={<Protected><Checkout /></Protected>} />

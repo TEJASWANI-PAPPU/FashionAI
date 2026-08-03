@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Camera, SlidersHorizontal, Sparkles, X } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { api } from "../api/client";
 import ProductCard from "../components/ProductCard";
 import ImageSearch from "../components/ImageSearch";
@@ -10,8 +10,10 @@ const categories = ["", "Shirts", "T-Shirts", "Dresses", "Sarees", "Kurtis", "Je
 
 export default function Shop() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const initialColor = new URLSearchParams(location.search).get("color") || "";
   const [products, setProducts] = useState(demoProducts);
-  const [filters, setFilters] = useState({ search: "", category: "", sort: "rating" });
+  const [filters, setFilters] = useState({ search: "", category: "", color: initialColor, sort: "rating" });
   const [detected, setDetected] = useState(null);
   const [notice, setNotice] = useState("");
 
@@ -77,10 +79,18 @@ export default function Shop() {
 
           <ImageSearch compact onSearch={imageSearch} />
 
-          <div className="grid gap-2 md:grid-cols-[1fr_1fr_auto]">
+          {filters.color && (
+            <div className="rounded-lg bg-limepop px-4 py-3 text-sm font-black text-ink">
+              Showing {filters.color} outfits and matching products
+              <button className="ml-3 underline" onClick={() => setFilters({ ...filters, color: "" })}>clear</button>
+            </div>
+          )}
+
+          <div className="grid gap-2 md:grid-cols-[1fr_1fr_1fr_auto]">
             <select className="filter-control" onChange={(e) => setFilters({ ...filters, category: e.target.value })}>
               {categories.map((category) => <option key={category} value={category}>{category || "All Categories"}</option>)}
             </select>
+            <input className="filter-control" placeholder="Color e.g. Emerald Green" value={filters.color} onChange={(e) => setFilters({ ...filters, color: e.target.value })} />
             <select className="filter-control" onChange={(e) => setFilters({ ...filters, sort: e.target.value })}>
               <option value="rating">Top Rated</option>
               <option value="newest">Newest</option>
